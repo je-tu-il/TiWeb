@@ -6,10 +6,18 @@
   <title>TiWeb — Passerelle WebUSB Calculatrices Texas Instruments</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./package/dist/index.js"></script>
+<style>
+.ti-header { gap: .75rem; flex-wrap: wrap; }
+.ti-header h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); letter-spacing: -.045em; }
+.ti-workspace button { min-height: 44px; }
+.ti-workspace :where(button, a, input):focus-visible { outline: 2px solid #a1e6ff; outline-offset: 3px; }
+.ti-file-label { display: block; margin-bottom: .5rem; color: #cbd5e1; font-size: .875rem; font-weight: 600; }
+#fileInput { min-width: 0; }
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans p-6">
+<body class="ti-workspace bg-slate-950 text-slate-100 min-h-screen font-sans p-6">
   <div class="max-w-4xl mx-auto space-y-6">
-    <header class="flex items-center justify-between border-b border-slate-800 pb-4">
+    <header class="ti-header flex items-center justify-between border-b border-slate-800 pb-4">
       <div>
         <h1 class="text-2xl font-extrabold text-white">TiWeb <span class="text-cyan-400">WebUSB</span></h1>
         <p class="text-xs text-slate-400">Connexion directe TI-82 / TI-83 Premium CE / TI-84 Plus via ticalc-usb v1.1.2</p>
@@ -38,7 +46,8 @@
 
       <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-300">2. Analyseur & Transfert (.8xp / .8xg)</h2>
-        <input id="fileInput" type="file" accept=".8xp,.8xg,.8xv,.8xk" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700" />
+        <label class="ti-file-label" for="fileInput">Fichier pour la calculatrice</label>
+          <input id="fileInput" type="file" accept=".8xp,.8xg,.8xv,.8xk" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700" />
         <div id="fileInfo" class="text-xs text-slate-400 font-mono bg-slate-950 p-3 rounded-xl border border-slate-800 min-h-[72px]">
           Sélectionnez un fichier TI pour inspecter ses en-têtes binaires.
         </div>
